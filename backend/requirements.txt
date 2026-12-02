@@ -3,4 +3,6 @@ uvicorn[standard]
 pydantic
 python-dotenv
 python-multipart
-uvicorn
+mediapipe
+pillow
+numpy
