@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai.model_loader import load_face_landmarker
+from app.api.v1.fatigue import router as fatigue_router
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -37,7 +38,7 @@ app = FastAPI(
     },
 )
 
-
+# Configuración CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -45,6 +46,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Registrar rutas de fatiga
+app.include_router(fatigue_router)
 
 
 @app.get("/health", tags=["Sistema"], summary="Healthcheck")
