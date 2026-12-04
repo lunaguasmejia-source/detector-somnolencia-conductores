@@ -1,3 +1,4 @@
+
 import logging
 from contextlib import asynccontextmanager
 
@@ -17,7 +18,9 @@ async def lifespan(app: FastAPI):
     except FileNotFoundError as exc:
         app.state.landmarker = None
         logger.error(str(exc))
+
     yield
+
     if app.state.landmarker is not None:
         app.state.landmarker.close()
 
@@ -27,9 +30,14 @@ app = FastAPI(
     description="Backend para detectar fatiga en conductores a partir de imágenes.",
     version="0.2.0",
     lifespan=lifespan,
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+    },
 )
 
-# Por ahora permite todos los orígenes; luego se cambia por el dominio de Vercel
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -41,4 +49,7 @@ app.add_middleware(
 
 @app.get("/health", tags=["Sistema"], summary="Healthcheck")
 def health():
-    return {"status": "ok", "model_loaded": app.state.landmarker is not None}
+    return {
+        "status": "ok",
+        "model_loaded": app.state.landmarker is not None
+    }
