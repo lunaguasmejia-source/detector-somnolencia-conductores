@@ -4,3 +4,8 @@ __pycache__/
 .env
 db.sqlite3
 backend/models/*.task
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
