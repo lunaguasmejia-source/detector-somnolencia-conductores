@@ -1,0 +1,30 @@
+/* Video en modo espejo, como una cámara frontal */
+#video {
+  transform: scaleX(-1);
+  background: #000;
+  border-radius: 0.5rem;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+/* Marco rojo parpadeante cuando hay alerta */
+body.alarm-active::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: 12px solid #dc3545;
+  pointer-events: none;
+  animation: flash 0.8s infinite;
+}
+
+@keyframes flash {
+  50% { opacity: 0.15; }
+}
+
+#alert-banner {
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.02); }
+}
